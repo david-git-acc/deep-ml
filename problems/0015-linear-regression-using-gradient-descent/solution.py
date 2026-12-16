@@ -1,33 +1,25 @@
-import torch
-from torch import nn
+import numpy as np
 
-def linear_regression_gradient_descent(X, y, alpha, iterations) -> torch.Tensor:
+def linear_regression_gradient_descent(X: np.ndarray, y: np.ndarray, alpha: float, iterations: int) -> np.ndarray:
     """
-    Perform linear regression using gradient descent with PyTorch autograd.
+    Perform linear regression using gradient descent.
 
     Args:
-        X: Feature matrix (m, n) - can be tensor or array-like
-        y: Target vector (m,) - can be tensor or array-like  
+        X: Feature matrix of shape (m, n) where first column is all ones (for intercept)
+        y: Target vector of shape (m,)
         alpha: Learning rate
         iterations: Number of gradient descent iterations
     
     Returns:
-        Learned weights as a 1D tensor of shape (n,)
+        Learned weights as a 1D array of shape (n,)
     """
-    X_t = torch.as_tensor(X, dtype=torch.float32)
-    y_t = torch.as_tensor(y, dtype=torch.float32).reshape(-1, 1)
-    m, n = X_t.shape
-    theta = torch.zeros((n, 1), requires_grad=True)
+    m, n = X.shape
+    y = y.reshape(-1, 1)  # Ensure y is a column vector
+    theta = np.zeros((n, 1))  # Initialize weights to zeros
 
-    for i in range(iterations) :
+    # Your code here: implement gradient descent
+    for i in range(iterations):
+        grad = (1/m) * X.T @ (X @ theta - y)
+        theta -= alpha * grad
 
-        y_pred = X_t @ theta
-        loss = (1/2) * ((y_pred - y_t) ** 2 ).mean()
-
-        loss.backward()
-
-        with torch.no_grad():
-            theta -= alpha * theta.grad
-            theta.grad.zero_()
-
-    return theta.squeeze(-1).detach()
+    return theta.flatten()
