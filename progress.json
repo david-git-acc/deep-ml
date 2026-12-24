@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:47:58.202Z",
+  "generated_at": "2026-12-24T22:53:30.182Z",
   "items": {
     "problem:1": {
       "kind": "problem",
@@ -268,9 +268,9 @@
       "url": "https://www.deep-ml.com/problems/32",
       "path": "problems/0032-generate-sorted-polynomial-features",
       "first_solved_at": "2026-12-24T22:47:57.970Z",
-      "last_pushed_at": "2026-12-24T22:47:57.970Z",
+      "last_pushed_at": "2026-12-24T22:53:30.008Z",
       "language": "python",
-      "lines": 25
+      "lines": 24
     }
   }
 }
